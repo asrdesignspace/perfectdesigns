@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Designs</title>
+
+<!--
+  Favicons — set as plain static links (not injected via JS).
+  Browsers fetch favicons very early and often ignore later JS changes
+  to the <link> href — especially when opening index.html directly as
+  a file:// URL — so this has to be a real URL at parse time.
+  NOTE: if you change "faviconSource" in js/cloudinary-config.js, update
+  these three URLs to match (same base path, just resized/cropped).
+-->
+<link rel="icon" type="image/svg+xml" sizes="32x32" href="https://res.cloudinary.com/drtc6yecl/image/upload/v1783864789/favicon-dark_nbbolt.svg">
+<link rel="icon" type="image/svg+xml" sizes="16x16" href="https://res.cloudinary.com/drtc6yecl/image/upload/v1783864789/favicon-dark_nbbolt.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/drtc6yecl/image/upload/v1783864789/favicon-dark_nbbolt.svg">
+
+<!-- Font Awesome, for footer social icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Styles: one file per section, base.css first, animations.css last -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/services.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/why-choose.css">
+<link rel="stylesheet" href="css/connect.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/image-protection.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <div class="logo">
+    <img data-cloud-img="navbarLogo" alt="Perfect Designs logo">
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="nav-right" id="navRight">
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="cta-btn" onclick="location.href='#contact'">Get a Quote</button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-content" data-reveal="left">
+    <p class="eyebrow">From</p>
+    <h1 class="headline">Layout to Launch,<br>We Handle It All.</h1>
+    <p class="hero-description">
+      Perfect Designs, formerly known as Perfect Print &amp; Copy is your one-stop
+      partner for floor plan layouts, authority approvals, and interior design
+      solutions across Dubai.
+    </p>
+    <p class="hero-subhead">Get Your Approval-Ready Facility</p>
+    <button class="cta-btn" onclick="location.href='#contact'">Collaborate Now</button>
+  </div>
+
+  <div class="hero-image" data-reveal="right">
+    <img data-cloud-img="heroImage" alt="Restaurant interior design by Perfect Designs">
+  </div>
+</section>
+
+<!-- ===================== SERVICES OFFERED ===================== -->
+<section class="services" id="services">
+  <h2 class="services-title" data-reveal>Services Offered</h2>
+
+  <div class="slider-wrap">
+    <button class="slider-arrow prev" id="prevBtn" aria-label="Previous services">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <div class="slider-track" id="sliderTrack" data-reveal-group>
+
+      <!-- Card 1: Project Proposal 2D Designs -->
+      <article class="service-card">
+        <div class="card-media" data-cloud-images="service1Images"></div>
+        <div class="card-icon">
+          <img data-cloud-img="service1Icon" alt="">
+        </div>
+        <h3>Project Proposal 2D Designs</h3>
+        <p>We translate your vision into a strategic design layout to facilitate decision and execution.</p>
+      </article>
+
+      <!-- Card 2: Landscape Design Proposal -->
+      <article class="service-card">
+        <div class="card-media" data-cloud-images="service2Images"></div>
+        <div class="card-icon">
+          <img data-cloud-img="service2Icon" alt="">
+        </div>
+        <h3>Landscape Design Proposal</h3>
+        <p>We provide a clear proposal to transform spaces in alignment with your landscaping vision.</p>
+      </article>
+
+      <!-- Card 3: SIRA-Compliant SVG Drawings -->
+      <article class="service-card">
+        <div class="card-media" data-cloud-images="service3Images"></div>
+        <div class="card-icon">
+          <img data-cloud-img="service3Icon" alt="">
+        </div>
+        <h3>SIRA-Compliant SVG Drawings</h3>
+        <p>We provide SVG drawings aligned with SIRA standards for hassle-free security approvals.</p>
+      </article>
+
+      <!-- Card 4: Authority Approvals -->
+      <article class="service-card">
+        <div class="card-media" data-cloud-images="service4Images"></div>
+        <div class="card-icon">
+          <img data-cloud-img="service4Icon" alt="">
+        </div>
+        <h3>Authority Approvals</h3>
+        <p>We handle all your approval needs, making the entire process effortless for you.</p>
+      </article>
+
+      <!-- Card 5: 3D Layouts -->
+      <article class="service-card">
+        <div class="card-media" data-cloud-images="service5Images"></div>
+        <div class="card-icon">
+          <img data-cloud-img="service5Icon" alt="">
+        </div>
+        <h3>3D Layouts</h3>
+        <p>We bring your space to life with realistic 3D layouts before a single wall is built.</p>
+      </article>
+
+    </div>
+
+    <button class="slider-arrow next" id="nextBtn" aria-label="Next services">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== OUR STORY / OUR ENTITIES ===================== -->
+<section class="story-outer" id="about">
+  <div class="story-card" data-cloud-bg="storyBackground" data-reveal>
+    <div class="story-header">
+      <h2 class="story-title">Our Story</h2>
+      <img class="story-brand-logo" data-cloud-img="storyBrandLogo" alt="Perfect Print & Copy logo">
+    </div>
+
+    <p class="story-text">
+      Established in Dubai in 2008 as Perfect Print &amp; Copy, we began by delivering
+      high-quality printing services for floor plans and essential documentation.
+      As our clients' needs evolved, we grew into a design-driven studio specializing
+      in 2D/3D layouts, space planning, and technical drawings. Today, we bring
+      spaces to life with a blend of creativity, precision, and innovation.
+    </p>
+
+    <p class="story-mission">Our mission is to make every design both functional and visually future-ready</p>
+
+    <h3 class="entities-title">Our Entities</h3>
+
+    <div class="entities-panel" data-reveal-group>
+      <a class="entity-card" href="https://metaltoneinterior.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Metal Tone Interiors website">
+        <img data-cloud-img="entityMetalTone" alt="Metal Tone Interiors logo">
+      </a>
+      <a class="entity-card" href="https://asrdesignspace.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit ASR Design Space website">
+        <img data-cloud-img="entityAsr" alt="ASR Designs logo">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS DELIVERED ===================== -->
+<section class="projects" id="projects">
+  <h2 class="projects-title" data-reveal>Projects Delivered</h2>
+
+  <div class="projects-wrap">
+    <button class="projects-arrow prev" id="projPrevBtn" aria-label="Previous project">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <!-- Slides are generated from CLOUDINARY_URLS.projectImages by js/projects-slider.js -->
+    <div class="projects-track" id="projectsTrack"></div>
+
+    <button class="projects-arrow next" id="projNextBtn" aria-label="Next project">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+
+  <div class="projects-dots" id="projectsDots"></div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section class="why-outer">
+  <div class="why-card">
+    <div class="why-content" data-reveal="left">
+      <h2 class="why-title">Why Choose Us?</h2>
+
+      <div class="why-stats">
+        <div class="why-stat">
+          <p class="stat-number">500+</p>
+          <p class="stat-label">Projects<br>Completed</p>
+        </div>
+        <div class="why-stat">
+          <p class="stat-number">98%</p>
+          <p class="stat-label">Client<br>Satisfaction</p>
+        </div>
+        <div class="why-stat">
+          <p class="stat-number">15+</p>
+          <p class="stat-label">Years<br>Experience</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-media" data-reveal="right">
+      <img data-cloud-img="whyChooseImage" alt="Jewellery showroom interior by Perfect Designs">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONNECT WITH US (Netlify Forms) ===================== -->
+<section class="connect-outer" id="contact">
+  <h2 class="connect-title" data-reveal>Connect with Us</h2>
+
+  <div class="connect-card" data-reveal="scale">
+    <div class="connect-info">
+      <h3>Ready for a Design?</h3>
+      <p>
+        Whether you're planning a new space or upgrading an existing one, we're
+        here to turn your ideas into professionally designed 2D and 3D plans.
+        Reach out to get a custom quote or schedule a consultation — we'd love
+        to hear from you.
+      </p>
+    </div>
+
+    <!--
+      Netlify Forms setup:
+      - name="contact" + data-netlify="true" is what Netlify's build-time
+        HTML parser scans for — this must stay static, plain HTML.
+      - The hidden "form-name" input must match the name attribute above.
+      - netlify-honeypot="bot-field" + the hidden bot-field input is spam
+        protection; js/connect-form.js also checks it before submitting.
+      - js/connect-form.js progressively enhances this into an AJAX submit
+        so the page doesn't reload; it still works with JS disabled.
+    -->
+    <form
+      class="connect-form"
+      id="connectForm"
+      name="contact"
+      method="POST"
+      action="/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp-field">
+        <label>Don't fill this out if you're human: <input name="bot-field"></label>
+      </p>
+
+      <div class="form-field">
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" name="name" placeholder="Full Name" required>
+      </div>
+      <div class="form-field">
+        <label for="cf-email">Email</label>
+        <input type="email" id="cf-email" name="email" placeholder="name@example.com" required>
+      </div>
+      <div class="form-field">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" placeholder="Enter your message!" required></textarea>
+      </div>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+      <button type="submit" class="cta-btn" id="connectSubmitBtn">Submit</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img class="footer-logo" onclick="location.href='#hero'" data-cloud-img="footerLogo" alt="Perfect Designs logo">
+      <p>Formerly known as Perfect Print &amp; Copy. Perfect Designs is a trade name licensed under "Perfect Print &amp; Copy" in the UAE.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>
+          <a href="#" class="copy-link" data-copy="info1@perfectprint.ae">
+            info1@perfectprint.ae
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="copy-link" data-copy="+971 52 851 1538">
+            +971 52 851 1538
+          </a>
+        </li>
+
+        <li><span>Dubai, U.A.E</span></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/perfectdesigns.uae/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/perfectdesigns.uae/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/106763795/admin/dashboard/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://wa.me/971528511538" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="footer-bottom">
+    <span>© 2026 Perfect Designs. All rights reserved.</span>
+    <span class="dot">|</span>
+    <span>Powered by <a href="https://asrdesignspace.com/" target="_blank" rel="noopener noreferrer" class="asr-link">ASR Design Space.</a></span>
+    <span class="dot">•</span>
+    <a href="https://www.freeprivacypolicy.com/live/dcaf2f3d-f091-4408-8948-5f3256b29a94" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    <span class="dot">•</span>
+    <a href="https://www.freeprivacypolicy.com/live/459fa69d-0518-4c13-ba74-1d8e21ea1493" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>
+  </div>
+</footer>
+
+<!-- Scripts: config first, then feature modules -->
+<script src="js/cloudinary-config.js"></script>
+<script src="js/apply-images.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/services-slider.js"></script>
+<script src="js/projects-slider.js"></script>
+<script src="js/scroll-reveal.js"></script>
+<script src="js/connect-form.js"></script>
+<script src="js/footer-copy.js"></script>
+<script src="js/image-protection.js"></script>
+
+</body>
+</html>

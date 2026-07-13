@@ -1,0 +1,124 @@
+.projects {
+  background: var(--page-bg);
+  padding: 70px var(--page-margin) 90px;
+}
+
+.projects-title {
+  text-align: center;
+  color: var(--gold);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  margin: 0 0 44px;
+}
+
+.projects-wrap {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.projects-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.projects-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.project-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-natural);
+}
+
+.project-slide:hover img {
+  transform: scale(1.04);
+}
+
+.projects-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.2s var(--ease-natural), color 0.2s var(--ease-natural), transform 0.2s var(--ease-natural);
+}
+
+.projects-arrow:hover {
+  background: var(--gold);
+  color: var(--bg-dark);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.projects-arrow.prev { left: 8px; }
+.projects-arrow.next { right: 8px; }
+
+.projects-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.projects-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s var(--ease-natural), transform 0.2s var(--ease-natural);
+}
+
+.projects-dots button.active {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+@media (max-width: 900px) {
+  .projects-wrap {
+    padding: 0 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-slide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .projects-wrap {
+    padding: 0 40px;
+  }
+
+  .projects-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
