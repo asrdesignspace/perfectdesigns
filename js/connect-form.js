@@ -34,12 +34,18 @@ document.addEventListener("DOMContentLoaded", () => {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: encodeFormData(form),
     })
-      .then(() => {
+      .then((response) => {
+        if (!response.ok) {
+          // Most common cause: Netlify didn't detect this form at deploy
+          // time (see README "Netlify Forms troubleshooting" section).
+          throw new Error(`Form submission failed with status ${response.status}`);
+        }
         statusEl.textContent = "Thanks — your message has been sent. We'll be in touch soon.";
         statusEl.classList.add("success");
         form.reset();
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Netlify form submission error:", err);
         statusEl.textContent = "Something went wrong. Please try again or email us directly.";
         statusEl.classList.add("error");
       })
